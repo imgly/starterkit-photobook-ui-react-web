@@ -124,6 +124,7 @@ const copyAssets = (
     const toBlock = imagesOnToPage[index];
     const fromImageFill = engine.block.getFill(fromBlock);
     const toImageFill = engine.block.getFill(toBlock);
+    if (fromImageFill == null || toImageFill == null) continue;
     const fromImageFileUri = engine.block.getString(
       fromImageFill,
       'fill/image/imageFileURI'

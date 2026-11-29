@@ -93,7 +93,7 @@ function hasImageFill(engine: CreativeEngine, block: DesignBlockId): boolean {
       return false;
     }
     const fill = engine.block.getFill(block);
-    return engine.block.getType(fill) === IMAGE_FILL_TYPE;
+    return fill != null && engine.block.getType(fill) === IMAGE_FILL_TYPE;
   } catch {
     return false;
   }
@@ -103,12 +103,13 @@ function readImageIdentity(
   engine: CreativeEngine,
   block: DesignBlockId
 ): string | null {
-  let fill: DesignBlockId;
+  let fill: DesignBlockId | null;
   try {
     fill = engine.block.getFill(block);
   } catch {
     return null;
   }
+  if (fill == null) return null;
 
   try {
     const uri = engine.block.getString(fill, 'fill/image/imageFileURI');
