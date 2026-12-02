@@ -36,11 +36,7 @@ export function BlockBarProvider({ items, children }: BlockBarProviderProps) {
     selectedId,
     setSelectedId
   };
-  return (
-    <BlockBarContext.Provider value={value}>
-      {children}
-    </BlockBarContext.Provider>
-  );
+  return <BlockBarContext value={value}>{children}</BlockBarContext>;
 }
 
 export const useBlockBar = () => {

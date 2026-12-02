@@ -156,11 +156,7 @@ export function PagePreviewProvider({
   }, [enabled, pageIdPreviewsToGenerate, sortedPageIds, engine]);
 
   const value = { pagePreviews, enabled, setEnabled };
-  return (
-    <PagePreviewContext.Provider value={value}>
-      {children}
-    </PagePreviewContext.Provider>
-  );
+  return <PagePreviewContext value={value}>{children}</PagePreviewContext>;
 }
 
 export const usePagePreview = () => {
