@@ -29,7 +29,7 @@ function BlockBarUI({ children }: { children?: ReactNode }) {
     () =>
       Children.map(children, (child) => {
         // Only clone the element if it's a valid React element
-        if (isValidElement(child)) {
+        if (isValidElement<{ isActive?: boolean }>(child)) {
           return cloneElement(child, { isActive: !selectedId });
         }
         return child;

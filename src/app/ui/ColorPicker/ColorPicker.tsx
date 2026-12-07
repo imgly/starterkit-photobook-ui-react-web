@@ -16,7 +16,7 @@ interface IColorPicker {
   size?: 'sm' | 'lg';
   positionX?: 'right' | 'left';
   positionY?: 'top' | 'bottom';
-  children?: ReactElement<any>;
+  children?: ReactElement<{ onClick?: (e: Event) => void }>;
   onChange: (value: string) => void;
   onChangeDebounced?: () => void;
 }

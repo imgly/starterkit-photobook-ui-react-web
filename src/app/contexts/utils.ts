@@ -94,7 +94,8 @@ export async function zoomToSelectedText(
       return;
     }
     const visiblePageAreaY = canvasHeight - overlapBottom - paddingBottom;
-    const camera = engine.block.findByType('camera')[0];
+    const [camera] = engine.block.findByType('camera');
+    if (camera == null) return;
 
     const cursorPosYCanvas =
       pixelToCanvasUnit(

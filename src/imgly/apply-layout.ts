@@ -27,7 +27,9 @@ export const createApplyLayoutAsset = (
       );
       // Load the layout page from the scene string
       const blocks = await engine.block.loadFromString(sceneString);
-      layoutPage = blocks[0];
+      const [loaded] = blocks;
+      if (loaded == null) throw new Error('The layout holds no block.');
+      layoutPage = loaded;
       oldPage = engine.block.duplicate(page);
       // Delete all children from pageToApplyLayout
       engine.block.getChildren(page).forEach((child) => {
@@ -90,13 +92,7 @@ const copyAssets = (
   const imagesOnToPage = toChildren.filter(
     (childId) => engine.block.getKind(childId) === 'image'
   );
-  for (
-    let index = 0;
-    index < textsOnToPage.length && index < textsOnFromPage.length;
-    index++
-  ) {
-    const fromBlock = textsOnFromPage[index];
-    const toBlock = textsOnToPage[index];
+  for (const [fromBlock, toBlock] of zip(textsOnFromPage, textsOnToPage)) {
     const fromText = engine.block.getString(fromBlock, 'text/text');
     const fromFontFileUri = engine.block.getString(
       fromBlock,
@@ -115,15 +111,10 @@ const copyAssets = (
     engine.block.setString(toBlock, 'text/text', fromText);
     engine.block.setColor(toBlock, 'fill/solid/color', fromTextFillColor);
   }
-  for (
-    let index = 0;
-    index < imagesOnToPage.length && index < imagesOnFromPage.length;
-    index++
-  ) {
-    const fromBlock = imagesOnFromPage[index];
-    const toBlock = imagesOnToPage[index];
+  for (const [fromBlock, toBlock] of zip(imagesOnFromPage, imagesOnToPage)) {
     const fromImageFill = engine.block.getFill(fromBlock);
     const toImageFill = engine.block.getFill(toBlock);
+    if (fromImageFill == null || toImageFill == null) continue;
     const fromImageFileUri = engine.block.getString(
       fromImageFill,
       'fill/image/imageFileURI'
@@ -153,6 +144,13 @@ const copyAssets = (
     engine.block.resetCrop(toBlock);
   }
 };
+
+/** Pairs the items of two lists up to the length of the shorter one. */
+const zip = <A, B>(first: A[], second: B[]): [A, B][] =>
+  first.flatMap((a, index) => {
+    const b = second[index];
+    return b === undefined ? [] : [[a, b] as [A, B]];
+  });
 
 const getChildrenTree = (engine: CreativeEngine, block: number): number[] => {
   const children = engine.block.getChildren(block);
