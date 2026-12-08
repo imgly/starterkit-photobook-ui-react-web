@@ -45,7 +45,7 @@ export const useProperty = (
     // A text block carries its colour itself and has no fill to subscribe to.
     const blockToSubscribeTo =
       propertyName.startsWith('fill/') && engine.block.supportsFill(block)
-        ? engine.block.getFill(block)
+        ? (engine.block.getFill(block) ?? block)
         : block;
     const unsubscribe = engine.event.subscribe(
       [blockToSubscribeTo],

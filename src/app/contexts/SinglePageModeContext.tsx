@@ -367,9 +367,7 @@ export function SinglePageModeProvider({
     setTextScrollBottomPadding
   };
   return (
-    <SinglePageModeContext.Provider value={value}>
-      {children}
-    </SinglePageModeContext.Provider>
+    <SinglePageModeContext value={value}>{children}</SinglePageModeContext>
   );
 }
 

@@ -39,18 +39,22 @@ function ChangeThemeSecondary() {
 
     const bgDarkBlock = findByNameOnCurrentPage('BG Dark');
     const bgDarkBlockFill = engine.block.getFill(bgDarkBlock);
-    engine.block.setString(
-      bgDarkBlockFill,
-      'fill/image/imageFileURI',
-      asset.dark
-    );
+    if (bgDarkBlockFill != null) {
+      engine.block.setString(
+        bgDarkBlockFill,
+        'fill/image/imageFileURI',
+        asset.dark
+      );
+    }
     const bgLightBlock = findByNameOnCurrentPage('BG Light');
     const bgLightBlockFill = engine.block.getFill(bgLightBlock);
-    engine.block.setString(
-      bgLightBlockFill,
-      'fill/image/imageFileURI',
-      asset.light
-    );
+    if (bgLightBlockFill != null) {
+      engine.block.setString(
+        bgLightBlockFill,
+        'fill/image/imageFileURI',
+        asset.light
+      );
+    }
     engine.editor.addUndoStep();
   };
 

@@ -124,9 +124,7 @@ export function EditorProvider({ children }: { children: React.ReactNode }) {
     findImageAssets
   };
 
-  return (
-    <EditorContext.Provider value={value}>{children}</EditorContext.Provider>
-  );
+  return <EditorContext value={value}>{children}</EditorContext>;
 }
 
 export function useEditor() {
